@@ -1,0 +1,34 @@
+  SURV L160 AOR: mem_addr     = rs1_val + imm_i;  ->  mem_addr     = rs1_val - imm_i;
+  SURV L208 AOR: branch_target = (rs1_val + imm_i) & ~32'h1; end  ->  branch_target = (rs1_val - imm_i) & ~32'h1; end
+  SURV L239 DEL: fetch_valid  <= 1'b0;  ->  /*deleted*/ ;
+  SURV L240 DEL: fetch_instr  <= 32'h0000_0013;  ->  /*deleted*/ ;
+  SURV L241 DEL: fetch_pc     <= PC_RESET;  ->  /*deleted*/ ;
+  SURV L242 DEL: mem_st       <= MEM_IDLE;  ->  /*deleted*/ ;
+  SURV L244 DEL: mem_done     <= 1'b0;  ->  /*deleted*/ ;
+  SURV L245 DEL: arvalid_i    <= 1'b0;  ->  /*deleted*/ ;
+  SURV L246 DEL: rready_i     <= 1'b0;  ->  /*deleted*/ ;
+  SURV L247 DEL: awvalid_d    <= 1'b0;  ->  /*deleted*/ ;
+  SURV L248 DEL: wvalid_d     <= 1'b0;  ->  /*deleted*/ ;
+  SURV L249 DEL: bready_d     <= 1'b0;  ->  /*deleted*/ ;
+  SURV L250 DEL: arvalid_d    <= 1'b0;  ->  /*deleted*/ ;
+  SURV L251 DEL: rready_d     <= 1'b0;  ->  /*deleted*/ ;
+  SURV L258 DEL: fetch_valid <= 1'b0;  ->  /*deleted*/ ;
+  SURV L262 DEL: fetch_pc  <= pc;  ->  /*deleted*/ ;
+  SURV L268 NEG: if (arready_i) begin  ->  if (!(arready_i)) begin
+  SURV L278 DEL: rready_i    <= 1'b0;  ->  /*deleted*/ ;
+  SURV L285 DEL: fetch_valid <= 1'b0;  ->  /*deleted*/ ;
+  SURV L322 DEL: wvalid_d     <= 1'b0;  ->  /*deleted*/ ;
+  SURV L328 AOR: pc       <= pc + 4;  ->  pc       <= pc - 4;
+  SURV L328 CON: pc       <= pc + 4;  ->  pc       <= pc + 5;
+  SURV L328 DEL: pc       <= pc + 4;  ->  /*deleted*/ ;
+  SURV L329 DEL: fetch_st <= FETCH_IDLE;  ->  /*deleted*/ ;
+  SURV L341 NEG: if (awready_d) begin  ->  if (!(awready_d)) begin
+  SURV L348 NEG: if (wready_d) begin  ->  if (!(wready_d)) begin
+  SURV L349 DEL: wvalid_d  <= 1'b0;  ->  /*deleted*/ ;
+  SURV L355 NEG: if (bvalid_d) begin  ->  if (!(bvalid_d)) begin
+  SURV L356 DEL: bready_d       <= 1'b0;  ->  /*deleted*/ ;
+  SURV L359 DEL: mem_st         <= MEM_IDLE;  ->  /*deleted*/ ;
+  SURV L365 NEG: if (arready_d) begin  ->  if (!(arready_d)) begin
+  SURV L373 DEL: rready_d       <= 1'b0;  ->  /*deleted*/ ;
+  SURV L383 DEL: default: regs[rd] <= rdata_d;  ->  default: /*deleted*/ ;
+  SURV L387 DEL: mem_st <= MEM_IDLE;  ->  /*deleted*/ ;

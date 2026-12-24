@@ -12,6 +12,7 @@ what the stimulus touched. TBGrade grades a testbench by trying to break the des
    mutant killed by at least 3 tests plus every coverage bin, and is validated on bugs it never saw.
 3. **Repair (in progress).** Survivors are classified (equivalent, unreachable, real hole). Real holes get a new directed test;
    a test only counts if it kills the mutant in simulation. LLM-proposed tests and SVA assertions are next.
+   The rule-based classifier (`tbgrade/classify.py`) is done; see below.
 
 ## Results (145 valid mutants of the reference design; 5 mutants did not compile)
 | Test suite | QuestaSim | Verilator |
@@ -27,6 +28,24 @@ what the stimulus touched. TBGrade grades a testbench by trying to break the des
 * Slimming, 15 hidden bugs never seen by the slimmer: naive greedy (5 tests) 8/15, robust (27 tests) 12/15, full suite (66 tests) 13/15.
 
 ![slimming](tbgrade/docs/tbgrade_slim.png)
+
+## Survivor classification (rule-based, stage 3a)
+`python3 tbgrade/classify.py work/base/riscv_core.sv results/survivors_questa.txt <testbench and other RTL files>`
+labels each of the 34 QuestaSim survivors from the RTL structure, with a confidence column (`static proof`, `rule`, or `rule + simulation`):
+
+| Category | Count | Meaning |
+|---|---|---|
+| RESET_INIT | 10 | deleted reset assignment; survives unless the register is read before it is first written |
+| HANDSHAKE | 8 | AXI handshake mutation the slave model tolerates; needs an SVA protocol checker |
+| UNREACHABLE | 5 | inside a default arm that legal programs never reach |
+| REDUNDANT_CLEAR | 4 | signal is cleared on another path too (equivalent candidate) |
+| DEAD_SIGNAL | 3 | assigned but never read in the RTL or testbench: provably unobservable |
+| HOUSEKEEPING | 2 | FSM idle return that the next operation re-sets |
+| OVERRIDDEN | 1 | default value that case arms overwrite |
+| STIMULUS_GAP | 1 | a real hole: `jalr` with a non-zero offset (closed by `gap_jalr`) |
+
+Only 1 of 34 survivors was a real stimulus hole. The labels come from static rules, not equivalence proofs, except
+DEAD_SIGNAL. Anything the rules cannot place is sent to the LLM step (none this time).
 
 ## Run it
 Python 3.6+, standard library only. QuestaSim or Verilator.
