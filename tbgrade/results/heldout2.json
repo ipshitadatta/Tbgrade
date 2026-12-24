@@ -1,0 +1,100 @@
+{
+ "per_bug": {
+  "bge_unsigned": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": true,
+   "robust (27 tests)": true,
+   "n_killers_full": 24
+  },
+  "blt_le": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": true,
+   "robust (27 tests)": true,
+   "n_killers_full": 9
+  },
+  "bgeu_gt": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": true,
+   "robust (27 tests)": true,
+   "n_killers_full": 10
+  },
+  "sll_4bit": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": false,
+   "robust (27 tests)": true,
+   "n_killers_full": 15
+  },
+  "sltiu_signed": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": true,
+   "robust (27 tests)": true,
+   "n_killers_full": 26
+  },
+  "lbu_signext": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": true,
+   "robust (27 tests)": true,
+   "n_killers_full": 34
+  },
+  "sra_shamt31": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": true,
+   "robust (27 tests)": true,
+   "n_killers_full": 13
+  },
+  "slt_min_int": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": false,
+   "robust (27 tests)": false,
+   "n_killers_full": 1
+  },
+  "addi_ovf": {
+   "full (66 tests)": false,
+   "naive greedy (5 tests)": false,
+   "robust (27 tests)": false,
+   "n_killers_full": 0
+  },
+  "sub_zero_one": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": false,
+   "robust (27 tests)": true,
+   "n_killers_full": 1
+  },
+  "srli_by0": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": true,
+   "robust (27 tests)": true,
+   "n_killers_full": 15
+  },
+  "lui_msb": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": true,
+   "robust (27 tests)": true,
+   "n_killers_full": 47
+  },
+  "lh_8000": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": false,
+   "robust (27 tests)": true,
+   "n_killers_full": 1
+  },
+  "sb_off3_lane": {
+   "full (66 tests)": true,
+   "naive greedy (5 tests)": false,
+   "robust (27 tests)": true,
+   "n_killers_full": 27
+  },
+  "jalr_bit0": {
+   "full (66 tests)": false,
+   "naive greedy (5 tests)": false,
+   "robust (27 tests)": false,
+   "n_killers_full": 0
+  }
+ },
+ "detected": {
+  "full (66 tests)": 13,
+  "naive greedy (5 tests)": 8,
+  "robust (27 tests)": 12
+ },
+ "n": 15
+}

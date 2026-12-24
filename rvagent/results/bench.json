@@ -1,0 +1,92 @@
+{
+ "bge_unsigned": {
+  "desc": "BGE compares unsigned",
+  "hard": false,
+  "random": 1,
+  "directed": 1
+ },
+ "blt_le": {
+  "desc": "BLT also taken when operands equal",
+  "hard": false,
+  "random": 2,
+  "directed": 2
+ },
+ "bgeu_gt": {
+  "desc": "BGEU not taken when operands equal",
+  "hard": false,
+  "random": 1,
+  "directed": 1
+ },
+ "sll_4bit": {
+  "desc": "SLL uses only 4 shamt bits",
+  "hard": false,
+  "random": 1,
+  "directed": 1
+ },
+ "sltiu_signed": {
+  "desc": "SLTIU compares signed",
+  "hard": false,
+  "random": 5,
+  "directed": 5
+ },
+ "lbu_signext": {
+  "desc": "LBU sign-extends",
+  "hard": false,
+  "random": 1,
+  "directed": 1
+ },
+ "sra_shamt31": {
+  "desc": "SRA by 31 is logical",
+  "hard": true,
+  "random": 6,
+  "directed": 6
+ },
+ "slt_min_int": {
+  "desc": "SLT wrong when rs1 == 0x80000000",
+  "hard": true,
+  "random": 7,
+  "directed": 7
+ },
+ "addi_ovf": {
+  "desc": "ADDI wrong for 0x7fffffff + 1",
+  "hard": true,
+  "random": null,
+  "directed": 377
+ },
+ "sub_zero_one": {
+  "desc": "SUB wrong for 0 - 1",
+  "hard": true,
+  "random": 7,
+  "directed": 7
+ },
+ "srli_by0": {
+  "desc": "SRLI by 0 returns 0",
+  "hard": true,
+  "random": 4,
+  "directed": 4
+ },
+ "lui_msb": {
+  "desc": "LUI 0x80000 yields 0",
+  "hard": true,
+  "random": 3,
+  "directed": 3
+ },
+ "lh_8000": {
+  "desc": "LH of 0x8000 not sign-extended",
+  "hard": true,
+  "random": null,
+  "directed": 21
+ },
+ "sb_off3_lane": {
+  "desc": "SB at byte offset 3 hits wrong lane",
+  "hard": true,
+  "random": 3,
+  "directed": 3
+ },
+ "jalr_bit0": {
+  "desc": "JALR does not clear target bit 0 (needs odd rs1+imm; no template)",
+  "hard": true,
+  "random": null,
+  "directed": null
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "total": 150,
+ "stillborn": 5,
+ "valid": 145,
+ "suites": {
+  "original TB (10-insn ADDI/ADD, x1..x7 compare)": {
+   "killed": 22,
+   "of": 145,
+   "score": 15.2
+  },
+  "original program + full retire/memory cosim": {
+   "killed": 22,
+   "of": 145,
+   "score": 15.2
+  },
+  "10 random programs + cosim": {
+   "killed": 106,
+   "of": 145,
+   "score": 73.1
+  },
+  "60 random programs + cosim": {
+   "killed": 107,
+   "of": 145,
+   "score": 73.8
+  },
+  "60 random + 6 coverage-directed": {
+   "killed": 108,
+   "of": 145,
+   "score": 74.5
+  }
+ },
+ "survivors": 37,
+ "late_killed_by_1500_extra": 0,
+ "never_killed": [
+  {
+   "id": 4,
+   "desc": "L160 AOR: mem_addr     = rs1_val + imm_i;  ->  mem_addr     = rs1_val - imm_i;"
+  },
+  {
+   "id": 37,
+   "desc": "L208 AOR: branch_target = (rs1_val + imm_i) & ~32'h1; end  ->  branch_target = (rs1_val - imm_i) & ~32'h1; end"
+  },
+  {
+   "id": 51,
+   "desc": "L237 DEL: pc           <= PC_RESET;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 52,
+   "desc": "L238 DEL: fetch_st     <= FETCH_IDLE;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 53,
+   "desc": "L239 DEL: fetch_valid  <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 54,
+   "desc": "L240 DEL: fetch_instr  <= 32'h0000_0013;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 55,
+   "desc": "L241 DEL: fetch_pc     <= PC_RESET;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 56,
+   "desc": "L242 DEL: mem_st       <= MEM_IDLE;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 57,
+   "desc": "L243 DEL: mem_op_pending <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 58,
+   "desc": "L244 DEL: mem_done     <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 59,
+   "desc": "L245 DEL: arvalid_i    <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 60,
+   "desc": "L246 DEL: rready_i     <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 61,
+   "desc": "L247 DEL: awvalid_d    <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 62,
+   "desc": "L248 DEL: wvalid_d     <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 63,
+   "desc": "L249 DEL: bready_d     <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 64,
+   "desc": "L250 DEL: arvalid_d    <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 65,
+   "desc": "L251 DEL: rready_d     <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 66,
+   "desc": "L258 DEL: fetch_valid <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 70,
+   "desc": "L262 DEL: fetch_pc  <= pc;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 72,
+   "desc": "L268 NEG: if (arready_i) begin  ->  if (!(arready_i)) begin"
+  },
+  {
+   "id": 78,
+   "desc": "L278 DEL: rready_i    <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 81,
+   "desc": "L285 DEL: fetch_valid <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 108,
+   "desc": "L322 DEL: wvalid_d     <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 112,
+   "desc": "L328 AOR: pc       <= pc + 4;  ->  pc       <= pc - 4;"
+  },
+  {
+   "id": 113,
+   "desc": "L328 CON: pc       <= pc + 4;  ->  pc       <= pc + 5;"
+  },
+  {
+   "id": 114,
+   "desc": "L328 DEL: pc       <= pc + 4;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 115,
+   "desc": "L329 DEL: fetch_st <= FETCH_IDLE;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 116,
+   "desc": "L341 NEG: if (awready_d) begin  ->  if (!(awready_d)) begin"
+  },
+  {
+   "id": 120,
+   "desc": "L348 NEG: if (wready_d) begin  ->  if (!(wready_d)) begin"
+  },
+  {
+   "id": 121,
+   "desc": "L349 DEL: wvalid_d  <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 124,
+   "desc": "L355 NEG: if (bvalid_d) begin  ->  if (!(bvalid_d)) begin"
+  },
+  {
+   "id": 125,
+   "desc": "L356 DEL: bready_d       <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 130,
+   "desc": "L359 DEL: mem_st         <= MEM_IDLE;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 131,
+   "desc": "L365 NEG: if (arready_d) begin  ->  if (!(arready_d)) begin"
+  },
+  {
+   "id": 136,
+   "desc": "L373 DEL: rready_d       <= 1'b0;  ->  /*deleted*/ ;"
+  },
+  {
+   "id": 145,
+   "desc": "L383 DEL: default: regs[rd] <= rdata_d;  ->  default: /*deleted*/ ;"
+  },
+  {
+   "id": 149,
+   "desc": "L387 DEL: mem_st <= MEM_IDLE;  ->  /*deleted*/ ;"
+  }
+ ],
+ "late": [],
+ "by_operator": {
+  "SHF": [
+   9,
+   9
+  ],
+  "ROR": [
+   15,
+   15
+  ],
+  "AOR": [
+   14,
+   17
+  ],
+  "NEG": [
+   6,
+   11
+  ],
+  "SGN": [
+   10,
+   10
+  ],
+  "BIT": [
+   6,
+   6
+  ],
+  "CON": [
+   6,
+   7
+  ],
+  "DEL": [
+   42,
+   70
+  ]
+ },
+ "greedy_min_suite": {
+  "tests": [
+   "rand10",
+   "rand02",
+   "rand11",
+   "dir2",
+   "rand05"
+  ],
+  "size": 5,
+  "of": 66
+ }
+}

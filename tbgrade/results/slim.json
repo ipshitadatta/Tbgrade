@@ -1,0 +1,60 @@
+{
+ "full_suite": {
+  "tests": 66,
+  "kills": 108,
+  "of": 108
+ },
+ "cross_validation_200_splits": {
+  "naive greedy (k=1)": {
+   "avg_size": 3.7,
+   "avg_retained_pct": 92.8,
+   "worst_retained_pct": 77.8
+  },
+  "redundant k=3": {
+   "avg_size": 9.0,
+   "avg_retained_pct": 96.9,
+   "worst_retained_pct": 87.0
+  },
+  "redundant k=3 + coverage bins": {
+   "avg_size": 28.6,
+   "avg_retained_pct": 100.0,
+   "worst_retained_pct": 100.0
+  },
+  "random same-size baseline": {
+   "avg_size": 12.0,
+   "avg_retained_pct": 93.5,
+   "worst_retained_pct": 87.0
+  }
+ },
+ "robust_suite": [
+  "rand33",
+  "rand11",
+  "rand01",
+  "rand50",
+  "rand59",
+  "rand18",
+  "dir1",
+  "dir2",
+  "dir3",
+  "dir0",
+  "dir4",
+  "rand00",
+  "rand12",
+  "rand09",
+  "rand05",
+  "rand02",
+  "rand08",
+  "rand14",
+  "rand03",
+  "rand15",
+  "rand10",
+  "rand17",
+  "rand06",
+  "rand13",
+  "rand34",
+  "rand28",
+  "rand30"
+ ],
+ "robust_size": 27,
+ "bins_total": 459
+}

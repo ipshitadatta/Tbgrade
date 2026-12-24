@@ -1,0 +1,77 @@
+{
+ "bge_unsigned": {
+  "full66": true,
+  "subset": true,
+  "kills_full": 24
+ },
+ "blt_le": {
+  "full66": true,
+  "subset": true,
+  "kills_full": 9
+ },
+ "bgeu_gt": {
+  "full66": true,
+  "subset": true,
+  "kills_full": 10
+ },
+ "sll_4bit": {
+  "full66": true,
+  "subset": false,
+  "kills_full": 15
+ },
+ "sltiu_signed": {
+  "full66": true,
+  "subset": true,
+  "kills_full": 26
+ },
+ "lbu_signext": {
+  "full66": true,
+  "subset": true,
+  "kills_full": 34
+ },
+ "sra_shamt31": {
+  "full66": true,
+  "subset": true,
+  "kills_full": 13
+ },
+ "slt_min_int": {
+  "full66": true,
+  "subset": false,
+  "kills_full": 1
+ },
+ "addi_ovf": {
+  "full66": false,
+  "subset": false,
+  "kills_full": 0
+ },
+ "sub_zero_one": {
+  "full66": true,
+  "subset": false,
+  "kills_full": 1
+ },
+ "srli_by0": {
+  "full66": true,
+  "subset": true,
+  "kills_full": 15
+ },
+ "lui_msb": {
+  "full66": true,
+  "subset": true,
+  "kills_full": 47
+ },
+ "lh_8000": {
+  "full66": true,
+  "subset": false,
+  "kills_full": 1
+ },
+ "sb_off3_lane": {
+  "full66": true,
+  "subset": false,
+  "kills_full": 27
+ },
+ "jalr_bit0": {
+  "full66": false,
+  "subset": false,
+  "kills_full": 0
+ }
+}
