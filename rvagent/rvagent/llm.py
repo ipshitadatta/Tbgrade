@@ -3,6 +3,8 @@ StubLLM is a scripted stand-in used ONLY for tests/dry runs - its output is neve
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.request
 
 
@@ -40,7 +42,14 @@ class GeminiLLM(object):
             body["systemInstruction"] = {"parts": [{"text": system}]}
         req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
         try:
-            r = json.loads(urllib.request.urlopen(req, timeout=120).read().decode())
+            for _i in range(6):
+                try:
+                    r = json.loads(urllib.request.urlopen(req, timeout=400).read().decode())
+                    break
+                except urllib.error.HTTPError as he:
+                    if he.code not in (429, 500, 503) or _i == 5:
+                        raise
+                    time.sleep(10 * (_i + 1))
             return r["candidates"][0]["content"]["parts"][0]["text"]
         except Exception as e:
             raise LLMError("gemini call failed: %s" % e)
@@ -64,7 +73,7 @@ class AnthropicLLM(object):
                                      {"Content-Type": "application/json", "x-api-key": self.key,
                                       "anthropic-version": "2023-06-01"})
         try:
-            r = json.loads(urllib.request.urlopen(req, timeout=120).read().decode())
+            r = json.loads(urllib.request.urlopen(req, timeout=400).read().decode())
             return r["content"][0]["text"]
         except Exception as e:
             raise LLMError("anthropic call failed: %s" % e)

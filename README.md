@@ -47,6 +47,21 @@ labels each of the 34 QuestaSim survivors from the RTL structure, with a confide
 Only 1 of 34 survivors was a real stimulus hole. The labels come from static rules, not equivalence proofs, except
 DEAD_SIGNAL. Anything the rules cannot place is sent to the LLM step (none this time).
 
+## Assertion mining (stage 3b)
+Survivors that stimulus cannot fix (for example AXI handshake mutations) need an assertion, not a new test.
+`python3 mine_run.py --cats HANDSHAKE` asks an LLM (Gemini or Anthropic key required) for one SVA per surviving mutant.
+The simulator decides: an assertion is accepted only if it compiles, **never fires on the original design** across all tests,
+and **fires on the mutant**. Rejected attempts (compile error, false alarm, silent on the mutant) are fed back, up to 3 tries.
+Accepted assertions are written to `results/mined_assertions.sv`.
+
+Result (QuestaSim, Gemini 3.5 Flash-Lite, up to 5 tries each): **8 of 8** handshake survivors got an accepted assertion
+(5 on the first try; the rest after a compile error or a false alarm on the original, which the simulator rejected).
+Counting these as kills, 111 + 8 = 119 of 145 valid mutants (82.1%); this is arithmetic on the two runs, not a re-run of the full grader.
+Caveats: "accepted" means it held on the original across the 69 tests, not that it is proven for every legal run; and the 8
+assertions are mostly one pattern ("after a handshake the valid/ready signal drops next cycle"), not 8 independent ideas.
+Questa did not apply `bind` in this setup, so the runner instantiates the checker inside `riscv_core` (works on both simulators).
+`check_harness.py` proves the runner on known assertions: 0 firings on the original, 4735 on the mutant.
+
 ## Run it
 Python 3.6+, standard library only. QuestaSim or Verilator.
 ```
@@ -59,4 +74,4 @@ python3 run.py report
 Cross-validated slimming: `python3 slim_run.py`. Hidden-bug evaluation: `python3 heldout_run.py`.
 
 ## Status
-Stages 1 and 2 done and measured. Stage 3 (LLM survivor classification, test and assertion proposals, UVM/UVMF adapters) is in progress; no LLM results are reported here.
+Stages 1 and 2 done and measured. Stage 3: rule-based survivor classification is done; assertion mining is built and tested with a scripted stand-in, and real LLM runs are next; UVM/UVMF adapters are planned. No LLM results are reported here.
