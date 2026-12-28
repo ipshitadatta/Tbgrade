@@ -24,7 +24,7 @@ def _split_comment(line):
     return (line[:i], line[i:]) if i >= 0 else (line, "")
 
 
-def _sites(code):
+def _sites(code, extended=False):
     """Yield (op, start, end, replacement) candidate edits on one code line."""
     out = []
     # AOR
@@ -74,10 +74,40 @@ def _sites(code):
     m = re.match(r"^(\s*(?:[\w']+:\s*)?)([\w\.\[\]\s\+\-\*\(\)\$']+?<=[^;]*;)\s*$", code)
     if m and "if" not in code.split("<=")[0]:
         out.append(("DEL", m.start(2), m.end(2), "/*deleted*/ ;"))
+    if extended:
+        out.extend(_extended_sites(code))
     return out
 
 
-def generate(src, seed=1, max_n=None, start_line=None):
+def _extended_sites(code):
+    """Extra operators for combinational / blocking-assignment RTL (opt-in: extended=True).
+    AOR after '}' (concatenation), UNA drop unary '~', IDX single bit-select, SZC sized constant, DELB delete blocking assign."""
+    out = []
+    for m in re.finditer(r"(?<=\}) ([+-]) (?=[\w\(\$'~\{])", code):
+        out.append(("AOR", m.start(1), m.end(1), "-" if m.group(1) == "+" else "+"))
+    for m in re.finditer(r"(?<![\w\)\]~&|^])~(?=[\w\(])", code):
+        out.append(("UNA", m.start(), m.end(), ""))
+    for m in re.finditer(r"(?<=[\w\]])\[(\d+)\]", code):
+        n = int(m.group(1))
+        out.append(("IDX", m.start(1), m.end(1), str(n - 1 if n > 0 else n + 1)))
+    for m in re.finditer(r"(?<![\w'])(\d+)'([bBdDhH])([0-9a-fA-F_]+)(?![\w'])", code):
+        w, base, dig = m.group(1), m.group(2), m.group(3)
+        if base in "bB":
+            if dig[-1] not in "01":
+                continue
+            nd = dig[:-1] + ("1" if dig[-1] == "0" else "0")
+        elif base in "dD":
+            nd = str(int(dig.replace("_", "")) + 1)
+        else:
+            nd = dig[:-1] + "%x" % (int(dig[-1], 16) ^ 1)
+        out.append(("SZC", m.start(), m.end(), "%s'%s%s" % (w, base, nd)))
+    m = re.match(r"^(\s*(?:[\w']+:\s*)?)([A-Za-z_][\w\.\[\]:\s]*?\s=\s[^;]*;)\s*$", code)
+    if m and not m.group(2).lstrip().startswith(("assign ", "parameter ", "localparam ")):
+        out.append(("DELB", m.start(2), m.end(2), "/*deleted*/ ;"))
+    return out
+
+
+def generate(src, seed=1, max_n=None, start_line=None, extended=False):
     """Return a list of Mutant objects for source text `src` (deterministic given seed)."""
     lines = src.split("\n")
     # skip the module header (port list) : everything up to the first line that is exactly ');'
@@ -87,12 +117,21 @@ def generate(src, seed=1, max_n=None, start_line=None):
             body0 = i + 1
             break
     muts = []
+    in_param = False
     for i in range(body0, len(lines)):
         ln = lines[i]
         code, cmt = _split_comment(ln)
+        if extended:
+            # skip multi-line localparam/parameter statements (their continuation lines look like assignments)
+            if in_param:
+                in_param = ";" not in code
+                continue
+            if re.match(r"^\s*(localparam|parameter)\b", code) and ";" not in code:
+                in_param = True
+                continue
         if not code.strip() or SKIP_START.match(code) or "==" in code and "case" in code.split("==")[0]:
             continue
-        for (op, s, e, rep) in _sites(code):
+        for (op, s, e, rep) in _sites(code, extended):
             new_code = code[:s] + rep + code[e:]
             new_line = new_code + cmt
             text = "\n".join(lines[:i] + [new_line] + lines[i + 1:])

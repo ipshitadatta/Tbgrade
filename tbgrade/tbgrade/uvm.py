@@ -106,7 +106,7 @@ def baseline(cfg):
 
 def mutants(cfg):
     src = open(os.path.join(cfg["project_dir"], cfg["mutate_file"])).read()
-    return generate(src, seed=cfg["seed"], max_n=cfg.get("max_mutants"))
+    return generate(src, seed=cfg["seed"], max_n=cfg.get("max_mutants"), extended=cfg.get("extended_ops", True))
 
 
 def grade_one(cfg, m):
