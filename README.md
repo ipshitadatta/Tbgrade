@@ -11,7 +11,7 @@ what the stimulus touched. TBGrade grades a testbench by trying to break the des
 2. **Slim.** Shrinking a regression to the fewest tests that kill every known mutant overfits. Robust slimming keeps every
    mutant killed by at least 3 tests plus every coverage bin, and is validated on bugs it never saw.
 3. **Repair (in progress).** Survivors are classified (equivalent, unreachable, real hole). Real holes get a new directed test;
-   a test only counts if it kills the mutant in simulation. LLM-proposed tests and SVA assertions are next.
+   a test only counts if it kills the mutant in simulation. Survivors that stimulus cannot fix get an LLM-mined SVA assertion, accepted only if the simulator confirms it (see below).
    The rule-based classifier (`tbgrade/classify.py`) is done; see below.
 
 ## Results (145 valid mutants of the reference design; 5 mutants did not compile)
@@ -24,7 +24,7 @@ what the stimulus touched. TBGrade grades a testbench by trying to break the des
 * QuestaSim kills exactly 3 more mutants than Verilator: deleted reset assignments (`pc`, `fetch_st`, `mem_op_pending`).
   They leave X in a 4-state simulator and are invisible to 2-state Verilator.
 * First real hole closed: the stimulus generator never varied one instruction field, so a wrong address adder survived.
-  The new `gap_jalr` directed test kills it and the fixed design still passes (checked on Verilator).
+  The new `gap_jalr` directed test kills it and the fixed design still passes (checked on Verilator and QuestaSim).
 * Slimming, 15 hidden bugs never seen by the slimmer: naive greedy (5 tests) 8/15, robust (27 tests) 12/15, full suite (66 tests) 13/15.
 
 ![slimming](tbgrade/docs/tbgrade_slim.png)
@@ -51,7 +51,7 @@ DEAD_SIGNAL. Anything the rules cannot place is sent to the LLM step (none this 
 Survivors that stimulus cannot fix (for example AXI handshake mutations) need an assertion, not a new test.
 `python3 mine_run.py --cats HANDSHAKE` asks an LLM (Gemini or Anthropic key required) for one SVA per surviving mutant.
 The simulator decides: an assertion is accepted only if it compiles, **never fires on the original design** across all tests,
-and **fires on the mutant**. Rejected attempts (compile error, false alarm, silent on the mutant) are fed back, up to 3 tries.
+and **fires on the mutant**. Rejected attempts (compile error, false alarm, silent on the mutant) are fed back, up to 5 tries.
 Accepted assertions are written to `results/mined_assertions.sv`.
 
 Result (QuestaSim, Gemini 3.5 Flash-Lite, up to 5 tries each): **8 of 8** handshake survivors got an accepted assertion
@@ -88,4 +88,4 @@ Final score after all stages (re-grades the survivors with the current tests, me
 Cross-validated slimming: `python3 slim_run.py`. Hidden-bug evaluation: `python3 heldout_run.py`.
 
 ## Status
-Stages 1 and 2 done and measured. Stage 3: rule-based survivor classification is done; assertion mining is built and tested with a scripted stand-in, and real LLM runs are next; UVM/UVMF adapters are planned. No LLM results are reported here.
+Stages 1 and 2 done and measured. Stage 3 done and measured on QuestaSim: rule-based survivor classification, `gap_jalr` stimulus repair, and LLM assertion mining (Gemini 3.5 Flash-Lite, 8 of 8 handshake survivors accepted); final score 120/145 (82.8%) via `final_score.py`. Stage 4: the UVM/UVMF adapter is built and its plumbing is tested with a fake simulator; it has not yet run on a real UVM testbench. Remaining: that real UVM run, and equivalence checking of the 25 surviving mutants.
