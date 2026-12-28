@@ -1,0 +1,13 @@
+{
+  "name": "demo",
+  "project_dir": "examples/uvm_demo/proj",
+  "mutate_file": "dut.sv",
+  "compile_cmd": "python3 fake_sim.py compile",
+  "tests": [
+    {"name": "smoke",    "cmd": "python3 fake_sim.py run smoke"},
+    {"name": "sub_path", "cmd": "python3 fake_sim.py run sub_path"},
+    {"name": "add_path", "cmd": "python3 fake_sim.py run add_path"},
+    {"name": "cmp_only", "cmd": "python3 fake_sim.py run cmp_only"}
+  ],
+  "timeout": 60
+}

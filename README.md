@@ -64,6 +64,17 @@ assertions are mostly one pattern ("after a handshake the valid/ready signal dro
 Questa did not apply `bind` in this setup, so the runner instantiates the checker inside `riscv_core` (works on both simulators).
 `check_harness.py` proves the runner on known assertions: 0 firings on the original, 4735 on the mutant.
 
+## UVM / UVMF projects (stage 4 adapter)
+`uvm_run.py` grades any UVM testbench: give it a config (DUT file to mutate, compile command, one command per test).
+Each mutant is built in a private copy of your project; a test kills it on UVM_ERROR/UVM_FATAL > 0, an extra fail pattern,
+a non-zero exit, a timeout, or a missing UVM report summary. The unmutated design must pass every test first (`smoke`).
+```
+python3 uvm_run.py smoke  my_project.json
+python3 uvm_run.py grade  my_project.json --jobs 4
+python3 uvm_run.py report my_project.json      # score, unique kills per test, redundant tests, survivors
+```
+Status: plumbing verified with a fake simulator (`examples/uvm_demo`, not a UVM run). Not yet run on a real UVM testbench.
+
 ## Run it
 Python 3.6+, standard library only. QuestaSim or Verilator.
 ```
