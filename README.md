@@ -56,7 +56,9 @@ Accepted assertions are written to `results/mined_assertions.sv`.
 
 Result (QuestaSim, Gemini 3.5 Flash-Lite, up to 5 tries each): **8 of 8** handshake survivors got an accepted assertion
 (5 on the first try; the rest after a compile error or a false alarm on the original, which the simulator rejected).
-Counting these as kills, 111 + 8 = 119 of 145 valid mutants (82.1%); this is arithmetic on the two runs, not a re-run of the full grader.
+Measured with `final_score.py` on QuestaSim (survivors re-graded with the current 69 tests, then mined assertions merged):
+**111 / 145 (76.6%) -> 120 / 145 (82.8%)** = +1 from the new `gap_jalr` directed test, +8 from mined assertions. 25 mutants remain alive
+(reset-init 10, unreachable default arms 5, redundant clears 4, dead signals 3, housekeeping 2, overridden 1); these are classified by rules, not formally proven equivalent.
 Caveats: "accepted" means it held on the original across the 69 tests, not that it is proven for every legal run; and the 8
 assertions are mostly one pattern ("after a handshake the valid/ready signal drops next cycle"), not 8 independent ideas.
 Questa did not apply `bind` in this setup, so the runner instantiates the checker inside `riscv_core` (works on both simulators).
@@ -71,6 +73,7 @@ bash scripts/launch.sh questa       # background; progress: ls work/res | wc -l 
 export PYTHONPATH=$PWD/../rvagent:$PWD
 python3 run.py report
 ```
+Final score after all stages (re-grades the survivors with the current tests, merges mined assertions): `python3 final_score.py`.
 Cross-validated slimming: `python3 slim_run.py`. Hidden-bug evaluation: `python3 heldout_run.py`.
 
 ## Status
