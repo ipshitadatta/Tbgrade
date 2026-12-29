@@ -73,7 +73,17 @@ python3 uvm_run.py smoke  my_project.json
 python3 uvm_run.py grade  my_project.json --jobs 4
 python3 uvm_run.py report my_project.json      # score, unique kills per test, redundant tests, survivors
 ```
-Status: plumbing verified with a fake simulator (`examples/uvm_demo`, not a UVM run). Not yet run on a real UVM testbench.
+Extended mutation operators for combinational / blocking-assignment RTL are on by default here (`"extended_ops": false` to turn off):
+AOR after concatenations, UNA (drop `~`), IDX (bit-select), SZC (sized constants), DELB (delete a blocking assignment).
+The default RV32I flow does not use them, so its 150-mutant list and published numbers are unchanged (checked byte for byte).
+
+First real UVM run (4-bit ALU, my own UVM 1.1d testbench, QuestaSim): **28/34 mutants killed (82.4%)** by 3 random seeds.
+Survivors: 5 equivalent mutants (initial values overwritten later, a redundant `default` arm) and **1 real hole** - the
+sequence constraint `opcode inside {0..5}` meant illegal opcodes 6/7 were never driven. A new `illegal` test kills it:
+**29/34 (85.3%), i.e. every non-equivalent mutant** (equivalence judged by reading the RTL, not proven).
+Also found: the `randc` opcode never cycled because a new item was created per transaction, so a 20-item run could skip an
+opcode (seed 3 skipped OR). A deterministic `sweep` test fixes that; `sweep`+`illegal` kill the same 29 as all five tests.
+Small DUT, so read it as a first end-to-end UVM run, not a benchmark.
 
 ## Run it
 Python 3.6+, standard library only. QuestaSim or Verilator.
@@ -88,4 +98,4 @@ Final score after all stages (re-grades the survivors with the current tests, me
 Cross-validated slimming: `python3 slim_run.py`. Hidden-bug evaluation: `python3 heldout_run.py`.
 
 ## Status
-Stages 1 and 2 done and measured. Stage 3 done and measured on QuestaSim: rule-based survivor classification, `gap_jalr` stimulus repair, and LLM assertion mining (Gemini 3.5 Flash-Lite, 8 of 8 handshake survivors accepted); final score 120/145 (82.8%) via `final_score.py`. Stage 4: the UVM/UVMF adapter is built and its plumbing is tested with a fake simulator; it has not yet run on a real UVM testbench. Remaining: that real UVM run, and equivalence checking of the 25 surviving mutants.
+Stages 1 and 2 done and measured. Stage 3 done and measured on QuestaSim: rule-based survivor classification, `gap_jalr` stimulus repair, and LLM assertion mining (Gemini 3.5 Flash-Lite, 8 of 8 handshake survivors accepted); final score 120/145 (82.8%) via `final_score.py`. Stage 4: the UVM/UVMF adapter is built and its plumbing is tested with a fake simulator; it has run end to end on a real UVM testbench (4-bit ALU, see above). Remaining: larger UVM targets (AXI4 VIP), and equivalence checking of the surviving mutants.
