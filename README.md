@@ -85,6 +85,24 @@ Also found: the `randc` opcode never cycled because a new item was created per t
 opcode (seed 3 skipped OR). A deterministic `sweep` test fixes that; `sweep`+`illegal` kill the same 29 as all five tests.
 Small DUT, so read it as a first end-to-end UVM run, not a benchmark.
 
+Second UVM run (AXI4 slave VIP, my own UVM 1.1d testbench with SVA, QuestaSim, 100 sampled mutants: 27 stillborn, 73 valid):
+
+| Step | Killed | Score |
+|---|---|---|
+| Original testbench (2 seeds) | 41/73 | 56.2% |
+| + RLAST and B-after-WLAST SVA | 49/73 | 67.1% |
+| + RID/BID match SVA | 50/73 | 68.5% |
+| + 8-beat bursts (`long`) and delayed `bready` (`bp`) tests | **53/73** | **72.6%** |
+
+What it found:
+- **A real RTL bug.** `rlast <= (rd_len == 0)` used the pre-decrement length, so with `rready` held high RLAST was never asserted
+  on the last beat of a multi-beat read. The new RLAST assertion fired on the unmutated design. Fixed in the RTL.
+- **Two testbench holes.** Bursts were capped at 4 beats, so a mutant that added 5 to the burst address went unseen
+  (the `long` test kills it, 2 unique kills). `bready` was never delayed, so `bvalid || bready` went unseen (the `bp` test kills it).
+- The 20 survivors are reset-value constants (13), ready/last constants that do not change behaviour (4) and equivalent
+  mutants (3: unreachable default arms, a reset assignment rescued by a default, `rresp` never changing).
+  Judged by reading, not proven.
+
 ## Run it
 Python 3.6+, standard library only. QuestaSim or Verilator.
 ```
@@ -98,4 +116,4 @@ Final score after all stages (re-grades the survivors with the current tests, me
 Cross-validated slimming: `python3 slim_run.py`. Hidden-bug evaluation: `python3 heldout_run.py`.
 
 ## Status
-Stages 1 and 2 done and measured. Stage 3 done and measured on QuestaSim: rule-based survivor classification, `gap_jalr` stimulus repair, and LLM assertion mining (Gemini 3.5 Flash-Lite, 8 of 8 handshake survivors accepted); final score 120/145 (82.8%) via `final_score.py`. Stage 4: the UVM/UVMF adapter is built and its plumbing is tested with a fake simulator; it has run end to end on a real UVM testbench (4-bit ALU, see above). Remaining: larger UVM targets (AXI4 VIP), and equivalence checking of the surviving mutants.
+Stages 1 and 2 done and measured. Stage 3 done and measured on QuestaSim: rule-based survivor classification, `gap_jalr` stimulus repair, and LLM assertion mining (Gemini 3.5 Flash-Lite, 8 of 8 handshake survivors accepted); final score 120/145 (82.8%) via `final_score.py`. Stage 4: the UVM/UVMF adapter is built and its plumbing is tested with a fake simulator; it has run end to end on a real UVM testbench (4-bit ALU, see above). It has also run on an AXI4 slave VIP (53/73, 72.6%, one real RTL bug found). Remaining: equivalence checking of the surviving mutants, and more UVM targets.
